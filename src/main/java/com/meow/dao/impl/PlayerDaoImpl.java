@@ -6,9 +6,11 @@ import com.meow.entity.Player;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+@Repository
 public class PlayerDaoImpl implements PlayerDao {
 
     private final SessionFactory sessionFactory = HibernateConfig.getSessionFactory();
