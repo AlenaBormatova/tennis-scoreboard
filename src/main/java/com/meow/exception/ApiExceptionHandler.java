@@ -1,6 +1,7 @@
 package com.meow.exception;
 
 import com.meow.dto.response.ErrorResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -32,5 +33,12 @@ public class ApiExceptionHandler {
         ErrorResponse response = new ErrorResponse(message);
 
         return ResponseEntity.status(exception.getStatusCode()).body(response);
+    }
+
+    @ExceptionHandler(MatchNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleMatchNotFoundException(MatchNotFoundException exception) {
+        ErrorResponse response = new ErrorResponse(exception.getMessage());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 }

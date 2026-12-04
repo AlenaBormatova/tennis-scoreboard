@@ -2,12 +2,15 @@ package com.meow.controller;
 
 import com.meow.dto.request.CreateMatchRequest;
 import com.meow.dto.response.CreateMatchResponse;
+import com.meow.dto.response.MatchScoreResponse;
 import com.meow.entity.Player;
 import com.meow.service.OngoingMatchesService;
 import com.meow.service.PlayerService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,6 +49,11 @@ public class MatchController {
         CreateMatchResponse response = new CreateMatchResponse(uuid);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/{uuid}")
+    public MatchScoreResponse getMatchScore(@PathVariable("uuid") UUID uuid) {
+        return ongoingMatchesService.getMatchScore(uuid);
     }
 
     private void validateDifferentPlayers(String firstPlayerName, String secondPlayerName) {
