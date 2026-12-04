@@ -20,6 +20,7 @@ public class OngoingMatchesService {
 
     private final Map<UUID, Match> ongoingMatches = new ConcurrentHashMap<>();
     private final MatchScoreMapper matchScoreMapper;
+    private final FinishedMatchesService finishedMatchesService;
 
     public UUID createMatch(Player firstPlayer, Player secondPlayer) {
 
@@ -62,6 +63,11 @@ public class OngoingMatchesService {
         }
 
         match.awardPoint(pointWinner);
+
+        if (match.isMatchOver()) {
+            finishedMatchesService.save(match);
+            removeMatch(uuid);
+        }
 
         return matchScoreMapper.toDto(match);
     }

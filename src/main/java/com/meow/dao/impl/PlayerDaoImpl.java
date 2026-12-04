@@ -17,10 +17,11 @@ public class PlayerDaoImpl implements PlayerDao {
 
     @Override
     public Optional<Player> findByName(String name) {
-
         try (Session session = sessionFactory.openSession()) {
-
-            return session.createQuery("FROM Player WHERE name = :name", Player.class)
+            return session.createQuery("""
+                                    FROM Player
+                                    WHERE name = :name""",
+                                    Player.class)
                     .setParameter("name", name)
                     .uniqueResultOptional();
         }
@@ -28,21 +29,21 @@ public class PlayerDaoImpl implements PlayerDao {
 
     @Override
     public Player save(Player player) {
-
-        Transaction transaction = null;
-
         try (Session session = sessionFactory.openSession()) {
+            Transaction transaction = session.beginTransaction();
 
-            transaction = session.beginTransaction();
-            session.persist(player);
-            transaction.commit();
-        } catch (Exception e) {
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
+            try {
+                session.persist(player);
+                transaction.commit();
+            } catch (Exception e) {
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+
+                throw e;
             }
-            throw e;
-        }
 
-        return player;
+            return player;
+        }
     }
 }

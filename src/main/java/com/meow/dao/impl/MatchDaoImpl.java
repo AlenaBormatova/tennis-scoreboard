@@ -6,38 +6,38 @@ import com.meow.entity.Match;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public class MatchDaoImpl implements MatchDao {
 
     private final SessionFactory sessionFactory = HibernateConfig.getSessionFactory();
 
     @Override
     public Match save(Match match) {
-
-        Transaction transaction = null;
-
         try (Session session = sessionFactory.openSession()) {
+            Transaction transaction = session.beginTransaction();
 
-            transaction = session.beginTransaction();
-            session.persist(match);
-            transaction.commit();
-        } catch (Exception e) {
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
+            try {
+                session.persist(match);
+                transaction.commit();
+            } catch (Exception e) {
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+
+                throw e;
             }
-            throw e;
 
+            return match;
         }
-        return match;
     }
 
     @Override
     public List<Match> findAll(int page, int pageSize) {
-
         try (Session session = sessionFactory.openSession()) {
-
             return session.createQuery("""
                                     SELECT m
                                     FROM Match m
@@ -51,9 +51,7 @@ public class MatchDaoImpl implements MatchDao {
 
     @Override
     public List<Match> findByPlayerName(String name, int page, int pageSize) {
-
         try (Session session = sessionFactory.openSession()) {
-
             return session.createQuery(
                             """
                                     FROM Match m
