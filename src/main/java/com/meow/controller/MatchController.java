@@ -1,5 +1,6 @@
 package com.meow.controller;
 
+import com.meow.dto.request.AwardPointRequest;
 import com.meow.dto.request.CreateMatchRequest;
 import com.meow.dto.response.CreateMatchResponse;
 import com.meow.dto.response.MatchScoreResponse;
@@ -54,6 +55,11 @@ public class MatchController {
     @GetMapping("/{uuid}")
     public MatchScoreResponse getMatchScore(@PathVariable("uuid") UUID uuid) {
         return ongoingMatchesService.getMatchScore(uuid);
+    }
+
+    @PostMapping("/{uuid}/point")
+    public MatchScoreResponse awardPoint(@PathVariable("uuid") UUID uuid, @Valid @RequestBody AwardPointRequest request) {
+        return ongoingMatchesService.awardPoint(uuid, request.getName());
     }
 
     private void validateDifferentPlayers(String firstPlayerName, String secondPlayerName) {

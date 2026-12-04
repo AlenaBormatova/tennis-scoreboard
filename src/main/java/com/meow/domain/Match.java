@@ -1,6 +1,7 @@
 package com.meow.domain;
 
 import com.meow.entity.Player;
+import com.meow.exception.MatchAlreadyOverException;
 import lombok.Getter;
 
 import java.util.Optional;
@@ -25,7 +26,7 @@ public class Match {
 
     public void awardPoint(Player player) {
         if (isMatchOver()) {
-            throw new IllegalStateException("Match over");
+            throw new MatchAlreadyOverException("Match over");
         }
 
         currentSet.awardPoint(player);

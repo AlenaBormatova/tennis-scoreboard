@@ -41,4 +41,18 @@ public class ApiExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
+
+    @ExceptionHandler(PlayerNotInMatchException.class)
+    public ResponseEntity<ErrorResponse> handlePlayerNotInMatchException(PlayerNotInMatchException exception) {
+        ErrorResponse response = new ErrorResponse(exception.getMessage());
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    @ExceptionHandler(MatchAlreadyOverException.class)
+    public ResponseEntity<ErrorResponse> handleMatchAlreadyOverException(MatchAlreadyOverException exception) {
+        ErrorResponse response = new ErrorResponse(exception.getMessage());
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    }
 }

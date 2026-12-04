@@ -4,6 +4,7 @@ import com.meow.domain.Match;
 import com.meow.dto.response.MatchScoreResponse;
 import com.meow.entity.Player;
 import com.meow.exception.MatchNotFoundException;
+import com.meow.exception.PlayerNotInMatchException;
 import com.meow.mapper.MatchScoreMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -39,9 +40,34 @@ public class OngoingMatchesService {
     }
 
     public MatchScoreResponse getMatchScore(UUID uuid) {
-        Match match = getMatch(uuid)
-                .orElseThrow(() -> new MatchNotFoundException("Match not found"));
+        Match match = getMatchOrThrow(uuid);
 
         return matchScoreMapper.toDto(match);
+    }
+
+    public MatchScoreResponse awardPoint(UUID uuid, String playerName) {
+        Match match = getMatchOrThrow(uuid);
+
+        Player firstPlayer = match.getFirstPlayer();
+        Player secondPlayer = match.getSecondPlayer();
+
+        Player pointWinner;
+
+        if (firstPlayer.getName().equals(playerName)) {
+            pointWinner = firstPlayer;
+        } else if (secondPlayer.getName().equals(playerName)) {
+            pointWinner = secondPlayer;
+        } else {
+            throw new PlayerNotInMatchException("Player is not a participant in the match");
+        }
+
+        match.awardPoint(pointWinner);
+
+        return matchScoreMapper.toDto(match);
+    }
+
+    private Match getMatchOrThrow(UUID uuid) {
+        return getMatch(uuid)
+                .orElseThrow(() -> new MatchNotFoundException("Match not found"));
     }
 }
