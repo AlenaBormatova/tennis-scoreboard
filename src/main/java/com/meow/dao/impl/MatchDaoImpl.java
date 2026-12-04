@@ -38,7 +38,11 @@ public class MatchDaoImpl implements MatchDao {
 
         try (Session session = sessionFactory.openSession()) {
 
-            return session.createQuery("SELECT m FROM Match m ORDER BY m.id", Match.class)
+            return session.createQuery("""
+                                    SELECT m
+                                    FROM Match m
+                                    ORDER BY m.id""",
+                                    Match.class)
                     .setFirstResult(page * pageSize)
                     .setMaxResults(pageSize)
                     .getResultList();
@@ -51,11 +55,11 @@ public class MatchDaoImpl implements MatchDao {
         try (Session session = sessionFactory.openSession()) {
 
             return session.createQuery(
-                            "FROM Match m " +
-                                    "WHERE m.firstPlayer.name = :name OR m.secondPlayer.name = :name " +
-                                    "ORDER BY m.id",
-                            Match.class
-                    )
+                            """
+                                    FROM Match m
+                                    WHERE m.firstPlayer.name = :name OR m.secondPlayer.name = :name
+                                    ORDER BY m.id""",
+                                    Match.class)
                     .setParameter("name", name)
                     .setFirstResult(page * pageSize)
                     .setMaxResults(pageSize)
@@ -74,12 +78,11 @@ public class MatchDaoImpl implements MatchDao {
     @Override
     public Long countByPlayerName(String name) {
         try (Session session = sessionFactory.openSession()) {
-            return session.createQuery(
-                            "SELECT COUNT(m) " +
-                                    "FROM Match m " +
-                                    "WHERE m.firstPlayer.name = :name OR m.secondPlayer.name = :name ",
-                            Long.class
-                    )
+            return session.createQuery("""
+                                    SELECT COUNT(m)
+                                    FROM Match m
+                                    WHERE m.firstPlayer.name = :name OR m.secondPlayer.name = :name""",
+                                    Long.class)
                     .setParameter("name", name)
                     .getSingleResult();
         }
