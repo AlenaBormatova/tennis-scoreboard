@@ -43,33 +43,47 @@ public class OngoingMatchesService {
     public MatchScoreResponse getMatchScore(UUID uuid) {
         Match match = getMatchOrThrow(uuid);
 
-        return matchScoreMapper.toDto(match);
+        synchronized (match) {
+            validateMatchExists(uuid);
+
+            return matchScoreMapper.toDto(match);
+        }
     }
 
     public MatchScoreResponse awardPoint(UUID uuid, String playerName) {
         Match match = getMatchOrThrow(uuid);
 
-        Player firstPlayer = match.getFirstPlayer();
-        Player secondPlayer = match.getSecondPlayer();
+        synchronized (match) {
+            validateMatchExists(uuid);
 
-        Player pointWinner;
+            Player firstPlayer = match.getFirstPlayer();
+            Player secondPlayer = match.getSecondPlayer();
 
-        if (firstPlayer.getName().equals(playerName)) {
-            pointWinner = firstPlayer;
-        } else if (secondPlayer.getName().equals(playerName)) {
-            pointWinner = secondPlayer;
-        } else {
-            throw new PlayerNotInMatchException("Player is not a participant in the match");
+            Player pointWinner;
+
+            if (firstPlayer.getName().equals(playerName)) {
+                pointWinner = firstPlayer;
+            } else if (secondPlayer.getName().equals(playerName)) {
+                pointWinner = secondPlayer;
+            } else {
+                throw new PlayerNotInMatchException("Player is not a participant in the match");
+            }
+
+            match.awardPoint(pointWinner);
+
+            if (match.isMatchOver()) {
+                finishedMatchesService.save(match);
+                removeMatch(uuid);
+            }
+
+            return matchScoreMapper.toDto(match);
         }
+    }
 
-        match.awardPoint(pointWinner);
-
-        if (match.isMatchOver()) {
-            finishedMatchesService.save(match);
-            removeMatch(uuid);
+    private void validateMatchExists(UUID uuid) {
+        if (!ongoingMatches.containsKey(uuid)) {
+            throw new MatchNotFoundException("Match not found");
         }
-
-        return matchScoreMapper.toDto(match);
     }
 
     private Match getMatchOrThrow(UUID uuid) {
