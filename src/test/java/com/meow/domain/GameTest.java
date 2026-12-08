@@ -1,4 +1,5 @@
-import com.meow.domain.Game;
+package com.meow.domain;
+
 import com.meow.entity.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

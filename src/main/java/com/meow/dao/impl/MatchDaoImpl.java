@@ -55,10 +55,11 @@ public class MatchDaoImpl implements MatchDao {
             return session.createQuery(
                             """
                                     FROM Match m
-                                    WHERE m.firstPlayer.name = :name OR m.secondPlayer.name = :name
+                                    WHERE LOWER(m.firstPlayer.name) LIKE LOWER(:name)
+                                    OR LOWER(m.secondPlayer.name) LIKE LOWER(:name)
                                     ORDER BY m.id""",
                                     Match.class)
-                    .setParameter("name", name)
+                    .setParameter("name", "%" + name + "%")
                     .setFirstResult(page * pageSize)
                     .setMaxResults(pageSize)
                     .getResultList();
@@ -79,9 +80,10 @@ public class MatchDaoImpl implements MatchDao {
             return session.createQuery("""
                                     SELECT COUNT(m)
                                     FROM Match m
-                                    WHERE m.firstPlayer.name = :name OR m.secondPlayer.name = :name""",
+                                    WHERE LOWER(m.firstPlayer.name) LIKE LOWER(:name)
+                                    OR LOWER(m.secondPlayer.name) LIKE LOWER(:name)""",
                                     Long.class)
-                    .setParameter("name", name)
+                    .setParameter("name", "%" + name + "%")
                     .getSingleResult();
         }
     }
