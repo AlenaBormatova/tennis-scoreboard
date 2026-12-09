@@ -2,11 +2,14 @@ package com.meow.exception;
 
 import com.meow.dto.response.ErrorResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -17,12 +20,10 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ErrorResponse> handleResponseStatusException(ResponseStatusException exception) {
-        ErrorResponse response = new ErrorResponse(exception.getReason());
-
-        return ResponseEntity.status(exception.getStatusCode()).body(response);
+        return buildErrorResponse(exception.getStatusCode(), exception.getReason());
     }
 
-    @ExceptionHandler
+    @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception) {
         List<FieldError> fieldErrors = exception.getBindingResult().getFieldErrors();
 
@@ -30,29 +31,41 @@ public class ApiExceptionHandler {
                 .map(FieldError::getDefaultMessage)
                 .collect(Collectors.joining("; "));
 
-        ErrorResponse response = new ErrorResponse(message);
-
-        return ResponseEntity.status(exception.getStatusCode()).body(response);
+        return buildErrorResponse(exception.getStatusCode(), message);
     }
 
     @ExceptionHandler(MatchNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleMatchNotFoundException(MatchNotFoundException exception) {
-        ErrorResponse response = new ErrorResponse(exception.getMessage());
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
     @ExceptionHandler(PlayerNotInMatchException.class)
     public ResponseEntity<ErrorResponse> handlePlayerNotInMatchException(PlayerNotInMatchException exception) {
-        ErrorResponse response = new ErrorResponse(exception.getMessage());
-
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
     @ExceptionHandler(MatchAlreadyOverException.class)
     public ResponseEntity<ErrorResponse> handleMatchAlreadyOverException(MatchAlreadyOverException exception) {
-        ErrorResponse response = new ErrorResponse(exception.getMessage());
+        return buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
 
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException exception) {
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleMethodArgumentTypeMismatchException() {
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, "Invalid request parameter value");
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleHttpMessageNotReadableException() {
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, "Invalid request body");
+    }
+
+    private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatusCode status, String message) {
+        ErrorResponse response = new ErrorResponse(message);
+        return ResponseEntity.status(status).body(response);
     }
 }
