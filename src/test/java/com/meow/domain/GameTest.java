@@ -18,8 +18,8 @@ public class GameTest {
 
     @BeforeEach
     void setUp() {
-        firstPlayer = new Player();
-        secondPlayer = new Player();
+        firstPlayer = new Player("Anna");
+        secondPlayer = new Player("Maria");
     }
 
     @ParameterizedTest
@@ -159,7 +159,7 @@ public class GameTest {
 
     @Test
     void shouldThrowExceptionWhenAwardingPointToUnknownPlayer() {
-        Player unknownPlayer = new Player();
+        Player unknownPlayer = new Player("Fedor");
         Game game = createRegularGame();
 
         assertThrows(IllegalArgumentException.class, () -> game.awardPoint(unknownPlayer));
@@ -167,7 +167,7 @@ public class GameTest {
 
     @Test
     void shouldThrowExceptionWhenGettingScoreOfUnknownPlayer() {
-        Player unknownPlayer = new Player();
+        Player unknownPlayer = new Player("Fedor");
         Game game = createRegularGame();
 
         assertThrows(IllegalArgumentException.class, () -> game.getScore(unknownPlayer));

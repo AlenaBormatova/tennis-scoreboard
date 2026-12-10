@@ -20,8 +20,8 @@ public class MatchTest {
 
     @BeforeEach
     void setUp() {
-        firstPlayer = new Player();
-        secondPlayer = new Player();
+        firstPlayer = new Player("Anna");
+        secondPlayer = new Player("Maria");
 
         match = new Match(firstPlayer, secondPlayer);
     }
@@ -109,7 +109,7 @@ public class MatchTest {
 
     @Test
     void shouldThrowExceptionWhenGettingSetsOfUnknownPlayer() {
-        Player unknownPlayer = new Player();
+        Player unknownPlayer = new Player("Fedor");
 
         assertThrows(IllegalArgumentException.class, () -> match.getSets(unknownPlayer));
     }

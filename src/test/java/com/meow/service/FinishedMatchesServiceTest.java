@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.mockito.Mockito;
 
 import java.util.List;
 
@@ -20,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -32,7 +32,7 @@ public class FinishedMatchesServiceTest {
 
     @BeforeEach
     public void setUp() {
-        matchDao = Mockito.mock(MatchDao.class);
+        matchDao = mock(MatchDao.class);
         FinishedMatchMapper finishedMatchMapper = new FinishedMatchMapper();
         finishedMatchesService = new FinishedMatchesService(matchDao, finishedMatchMapper);
     }
@@ -133,18 +133,14 @@ public class FinishedMatchesServiceTest {
     }
 
     private Match createMatch(String firstPlayerName, String secondPlayerName) {
-        Player firstPlayer = new Player();
-        firstPlayer.setName(firstPlayerName);
+        Player firstPlayer = mock(Player.class);
+        when(firstPlayer.getId()).thenReturn(1);
+        when(firstPlayer.getName()).thenReturn(firstPlayerName);
 
-        Player secondPlayer = new Player();
-        secondPlayer.setName(secondPlayerName);
+        Player secondPlayer = mock(Player.class);
+        when(secondPlayer.getId()).thenReturn(2);
+        when(secondPlayer.getName()).thenReturn(secondPlayerName);
 
-        Match match = new Match();
-
-        match.setFirstPlayer(firstPlayer);
-        match.setSecondPlayer(secondPlayer);
-        match.setWinner(firstPlayer);
-
-        return match;
+        return new Match(firstPlayer, secondPlayer, firstPlayer);
     }
 }

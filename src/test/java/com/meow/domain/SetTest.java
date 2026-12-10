@@ -19,8 +19,8 @@ public class SetTest {
 
     @BeforeEach
     void setUp() {
-        firstPlayer = new Player();
-        secondPlayer = new Player();
+        firstPlayer = new Player("Anna");
+        secondPlayer = new Player("Maria");
 
         set = new Set(firstPlayer, secondPlayer);
     }
@@ -139,7 +139,7 @@ public class SetTest {
 
     @Test
     void shouldThrowExceptionWhenGettingGamesOfUnknownPlayer() {
-        Player unknownPlayer = new Player();
+        Player unknownPlayer = new Player("Fedor");
 
         assertThrows(IllegalArgumentException.class, () -> set.getGames(unknownPlayer));
     }

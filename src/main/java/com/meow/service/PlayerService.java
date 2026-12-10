@@ -22,8 +22,7 @@ public class PlayerService {
             return existingPlayer.get();
         }
 
-        Player newPlayer = new Player();
-        newPlayer.setName(name);
+        Player newPlayer = new Player(name);
 
         playerDao.save(newPlayer);
         return newPlayer;

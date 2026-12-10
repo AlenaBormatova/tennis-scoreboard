@@ -33,11 +33,7 @@ public class FinishedMatchesService {
         Player secondPlayer = match.getSecondPlayer();
         Player winner = match.determineWinner().orElseThrow();
 
-        com.meow.entity.Match finishedMatch = new com.meow.entity.Match();
-
-        finishedMatch.setFirstPlayer(firstPlayer);
-        finishedMatch.setSecondPlayer(secondPlayer);
-        finishedMatch.setWinner(winner);
+        com.meow.entity.Match finishedMatch = new com.meow.entity.Match(firstPlayer, secondPlayer, winner);
 
         matchDao.save(finishedMatch);
     }
