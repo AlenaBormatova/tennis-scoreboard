@@ -1,6 +1,5 @@
 package com.meow.dao.impl;
 
-import com.meow.config.HibernateConfig;
 import com.meow.dao.MatchDao;
 import com.meow.entity.Match;
 import org.hibernate.Session;
@@ -13,7 +12,11 @@ import java.util.List;
 @Repository
 public class MatchDaoImpl implements MatchDao {
 
-    private final SessionFactory sessionFactory = HibernateConfig.getSessionFactory();
+    private final SessionFactory sessionFactory;
+
+    public MatchDaoImpl(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
 
     @Override
     public Match save(Match match) {
@@ -42,7 +45,7 @@ public class MatchDaoImpl implements MatchDao {
                                     SELECT m
                                     FROM Match m
                                     ORDER BY m.id""",
-                                    Match.class)
+                            Match.class)
                     .setFirstResult(page * pageSize)
                     .setMaxResults(pageSize)
                     .getResultList();
@@ -58,7 +61,7 @@ public class MatchDaoImpl implements MatchDao {
                                     WHERE LOWER(m.firstPlayer.name) LIKE LOWER(:name)
                                     OR LOWER(m.secondPlayer.name) LIKE LOWER(:name)
                                     ORDER BY m.id""",
-                                    Match.class)
+                            Match.class)
                     .setParameter("name", "%" + name + "%")
                     .setFirstResult(page * pageSize)
                     .setMaxResults(pageSize)
@@ -82,7 +85,7 @@ public class MatchDaoImpl implements MatchDao {
                                     FROM Match m
                                     WHERE LOWER(m.firstPlayer.name) LIKE LOWER(:name)
                                     OR LOWER(m.secondPlayer.name) LIKE LOWER(:name)""",
-                                    Long.class)
+                            Long.class)
                     .setParameter("name", "%" + name + "%")
                     .getSingleResult();
         }

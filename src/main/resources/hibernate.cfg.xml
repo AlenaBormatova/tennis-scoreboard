@@ -11,14 +11,6 @@
             org.postgresql.Driver
         </property>
 
-        <property name="hibernate.connection.url">
-            jdbc:postgresql://localhost:5432/tennis
-        </property>
-
-        <property name="hibernate.connection.username">
-            postgres
-        </property>
-
         <property name="hibernate.show_sql">true</property>
 
         <property name="hibernate.format_sql">true</property>

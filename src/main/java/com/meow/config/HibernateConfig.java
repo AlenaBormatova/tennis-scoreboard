@@ -1,20 +1,28 @@
 package com.meow.config;
 
 import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
+import org.springframework.core.env.Environment;
 
+@Configuration
 public class HibernateConfig {
 
-    private static final SessionFactory sessionFactory =
-            new Configuration()
-                    .configure()
-                    .buildSessionFactory();
+    private final Environment environment;
 
-    public static SessionFactory getSessionFactory() {
-        return sessionFactory;
+    public HibernateConfig(Environment environment) {
+        this.environment = environment;
     }
 
-    public static void shutdown() {
-        sessionFactory.close();
+    @Bean
+    @DependsOn("flyway")
+    public SessionFactory sessionFactory() {
+        return new org.hibernate.cfg.Configuration()
+                .configure()
+                .setProperty("hibernate.connection.url", environment.getRequiredProperty("db.url"))
+                .setProperty("hibernate.connection.username", environment.getRequiredProperty("db.username"))
+                .setProperty("hibernate.connection.password", environment.getRequiredProperty("db.password"))
+                .buildSessionFactory();
     }
 }

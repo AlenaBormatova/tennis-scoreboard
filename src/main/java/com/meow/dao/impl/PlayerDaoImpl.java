@@ -1,6 +1,5 @@
 package com.meow.dao.impl;
 
-import com.meow.config.HibernateConfig;
 import com.meow.dao.PlayerDao;
 import com.meow.entity.Player;
 import org.hibernate.Session;
@@ -13,7 +12,11 @@ import java.util.Optional;
 @Repository
 public class PlayerDaoImpl implements PlayerDao {
 
-    private final SessionFactory sessionFactory = HibernateConfig.getSessionFactory();
+    private final SessionFactory sessionFactory;
+
+    public PlayerDaoImpl(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
 
     @Override
     public Optional<Player> findByName(String name) {
@@ -21,7 +24,7 @@ public class PlayerDaoImpl implements PlayerDao {
             return session.createQuery("""
                                     FROM Player
                                     WHERE name = :name""",
-                                    Player.class)
+                            Player.class)
                     .setParameter("name", name)
                     .uniqueResultOptional();
         }
