@@ -10,23 +10,23 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class GameTest {
+public class RegularGameTest {
 
     private TennisPlayer firstPlayer;
     private TennisPlayer secondPlayer;
+    private RegularGame game;
 
     @BeforeEach
     void setUp() {
         firstPlayer = new TennisPlayer(1, "Anna");
         secondPlayer = new TennisPlayer(2, "Maria");
+        game = new RegularGame(firstPlayer, secondPlayer);
     }
 
     @ParameterizedTest
     @CsvSource({"0, 0", "1, 15", "2, 30", "3, 40"})
     void shouldDisplayCorrectScore(int points, String expectedScore) {
-        Game game = createRegularGame();
-
-        awardPoints(game, firstPlayer, points);
+        awardPoints(firstPlayer, points);
 
         assertEquals(expectedScore, game.getScore(firstPlayer));
         assertEquals("0", game.getScore(secondPlayer));
@@ -35,9 +35,7 @@ public class GameTest {
 
     @Test
     void shouldWinGameAfterFourthPoint() {
-        Game game = createRegularGame();
-
-        awardPoints(game, firstPlayer, 3);
+        awardPoints(firstPlayer, 3);
 
         game.awardPoint(firstPlayer);
 
@@ -47,10 +45,8 @@ public class GameTest {
 
     @Test
     void shouldNotEndGameAfterDeuce() {
-        Game game = createRegularGame();
-
-        awardPoints(game, firstPlayer, 3);
-        awardPoints(game, secondPlayer, 3);
+        awardPoints(firstPlayer, 3);
+        awardPoints(secondPlayer, 3);
 
         game.awardPoint(firstPlayer);
 
@@ -62,10 +58,8 @@ public class GameTest {
 
     @Test
     void shouldReturnToDeuceAfterLosingAdvantage() {
-        Game game = createRegularGame();
-
-        awardPoints(game, firstPlayer, 3);
-        awardPoints(game, secondPlayer, 3);
+        awardPoints(firstPlayer, 3);
+        awardPoints(secondPlayer, 3);
         game.awardPoint(firstPlayer);
 
         game.awardPoint(secondPlayer);
@@ -78,77 +72,26 @@ public class GameTest {
 
     @Test
     void shouldWinGameAfterAdvantage() {
-        Game game = createRegularGame();
-
-        awardPoints(game, firstPlayer, 3);
-        awardPoints(game, secondPlayer, 3);
+        awardPoints(firstPlayer, 3);
+        awardPoints(secondPlayer, 3);
         game.awardPoint(firstPlayer);
 
         game.awardPoint(firstPlayer);
 
-        assertTrue(game.isGameOver());
-        assertEquals(firstPlayer, game.determineWinner().orElseThrow());
-    }
-
-    @Test
-    void shouldWinTieBreakAfterSeventhPoint() {
-        Game game = createTieBreakGame();
-
-        awardPoints(game, firstPlayer, 6);
-
-        game.awardPoint(firstPlayer);
-
-        assertEquals("7", game.getScore(firstPlayer));
-        assertEquals("0", game.getScore(secondPlayer));
-        assertTrue(game.isGameOver());
-        assertEquals(firstPlayer, game.determineWinner().orElseThrow());
-    }
-
-    @Test
-    void shouldNotEndTieBreakWithOnePointLead() {
-        Game game = createTieBreakGame();
-
-        awardPoints(game, firstPlayer, 6);
-        awardPoints(game, secondPlayer, 6);
-
-        game.awardPoint(firstPlayer);
-
-        assertEquals("7", game.getScore(firstPlayer));
-        assertEquals("6", game.getScore(secondPlayer));
-        assertFalse(game.isGameOver());
-        assertTrue(game.determineWinner().isEmpty());
-    }
-
-    @Test
-    void shouldWinTieBreakWithTwoPointLead() {
-        Game game = createTieBreakGame();
-
-        awardPoints(game, firstPlayer, 6);
-        awardPoints(game, secondPlayer, 6);
-        game.awardPoint(firstPlayer);
-
-        game.awardPoint(firstPlayer);
-
-        assertEquals("8", game.getScore(firstPlayer));
-        assertEquals("6", game.getScore(secondPlayer));
         assertTrue(game.isGameOver());
         assertEquals(firstPlayer, game.determineWinner().orElseThrow());
     }
 
     @Test
     void shouldThrowExceptionWhenAwardingPointAfterGameOver() {
-        Game game = createRegularGame();
-
-        awardPoints(game, firstPlayer, 4);
+        awardPoints(firstPlayer, 4);
 
         assertThrows(IllegalStateException.class, () -> game.awardPoint(firstPlayer));
     }
 
     @Test
     void shouldSecondPlayerWinGame() {
-        Game game = createRegularGame();
-
-        awardPoints(game, secondPlayer, 3);
+        awardPoints(secondPlayer, 3);
 
         game.awardPoint(secondPlayer);
 
@@ -159,7 +102,6 @@ public class GameTest {
     @Test
     void shouldThrowExceptionWhenAwardingPointToUnknownPlayer() {
         TennisPlayer unknownPlayer = new TennisPlayer(3, "Fedor");
-        Game game = createRegularGame();
 
         assertThrows(IllegalArgumentException.class, () -> game.awardPoint(unknownPlayer));
     }
@@ -167,20 +109,11 @@ public class GameTest {
     @Test
     void shouldThrowExceptionWhenGettingScoreOfUnknownPlayer() {
         TennisPlayer unknownPlayer = new TennisPlayer(3, "Fedor");
-        Game game = createRegularGame();
 
         assertThrows(IllegalArgumentException.class, () -> game.getScore(unknownPlayer));
     }
 
-    private Game createRegularGame() {
-        return new Game(firstPlayer, secondPlayer, 4, 2, false);
-    }
-
-    private Game createTieBreakGame() {
-        return new Game(firstPlayer, secondPlayer, 7, 2, true);
-    }
-
-    private void awardPoints(Game game, TennisPlayer player, int points) {
+    private void awardPoints(TennisPlayer player, int points) {
         for (int i = 0; i < points; i++) {
             game.awardPoint(player);
         }

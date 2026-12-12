@@ -4,9 +4,6 @@ import java.util.Optional;
 
 public class Set {
 
-    private static final int REGULAR_GAME_MIN_POINTS = 4;
-    private static final int TIE_BREAK_MIN_POINTS = 7;
-    private static final int MIN_POINT_LEAD = 2;
     private static final int MIN_GAMES_TO_WIN = 6;
     private static final int MIN_GAME_LEAD = 2;
     private static final int TIE_BREAK_THRESHOLD = 6;
@@ -21,7 +18,7 @@ public class Set {
     public Set(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
-        currentGame = new Game(firstPlayer, secondPlayer, REGULAR_GAME_MIN_POINTS, MIN_POINT_LEAD, false);
+        currentGame = new RegularGame(firstPlayer, secondPlayer);
     }
 
     public void awardPoint(TennisPlayer player) {
@@ -44,9 +41,9 @@ public class Set {
 
             if (!isSetOver()) {
                 if (firstPlayerGames == TIE_BREAK_THRESHOLD && secondPlayerGames == TIE_BREAK_THRESHOLD) {
-                    currentGame = new Game(firstPlayer, secondPlayer, TIE_BREAK_MIN_POINTS, MIN_POINT_LEAD, true);
+                    currentGame = new TieBreak(firstPlayer, secondPlayer);
                 } else {
-                    currentGame = new Game(firstPlayer, secondPlayer, REGULAR_GAME_MIN_POINTS, MIN_POINT_LEAD, false);
+                    currentGame = new RegularGame(firstPlayer, secondPlayer);
                 }
             }
         }
