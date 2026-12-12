@@ -57,6 +57,61 @@ public class RegularGameTest {
     }
 
     @Test
+    void shouldSecondPlayerGetAdvantage() {
+        awardPoints(firstPlayer, 3);
+        awardPoints(secondPlayer, 3);
+
+        game.awardPoint(secondPlayer);
+
+        assertEquals("40", game.getScore(firstPlayer));
+        assertEquals("AD", game.getScore(secondPlayer));
+        assertFalse(game.isGameOver());
+        assertTrue(game.determineWinner().isEmpty());
+    }
+
+    @Test
+    void shouldReturnToDeuceAfterSecondPlayerLosesAdvantage() {
+        awardPoints(firstPlayer, 3);
+        awardPoints(secondPlayer, 3);
+
+        game.awardPoint(secondPlayer);
+        game.awardPoint(firstPlayer);
+
+        assertEquals("40", game.getScore(firstPlayer));
+        assertEquals("40", game.getScore(secondPlayer));
+        assertFalse(game.isGameOver());
+        assertTrue(game.determineWinner().isEmpty());
+    }
+
+    @Test
+    void shouldWinGameAfterMultipleDeuces() {
+        awardPoints(firstPlayer, 3);
+        awardPoints(secondPlayer, 3);
+
+        game.awardPoint(firstPlayer);
+        game.awardPoint(secondPlayer);
+
+        assertEquals("40", game.getScore(firstPlayer));
+        assertEquals("40", game.getScore(secondPlayer));
+        assertFalse(game.isGameOver());
+        assertTrue(game.determineWinner().isEmpty());
+
+        game.awardPoint(secondPlayer);
+        game.awardPoint(firstPlayer);
+
+        assertEquals("40", game.getScore(firstPlayer));
+        assertEquals("40", game.getScore(secondPlayer));
+        assertFalse(game.isGameOver());
+        assertTrue(game.determineWinner().isEmpty());
+
+        game.awardPoint(secondPlayer);
+        game.awardPoint(secondPlayer);
+
+        assertTrue(game.isGameOver());
+        assertEquals(secondPlayer, game.determineWinner().orElseThrow());
+    }
+
+    @Test
     void shouldReturnToDeuceAfterLosingAdvantage() {
         awardPoints(firstPlayer, 3);
         awardPoints(secondPlayer, 3);
