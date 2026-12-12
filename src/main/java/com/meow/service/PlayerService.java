@@ -3,6 +3,7 @@ package com.meow.service;
 import com.meow.dao.PlayerDao;
 import com.meow.entity.Player;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -15,6 +16,7 @@ public class PlayerService {
         this.playerDao = playerDao;
     }
 
+    @Transactional
     public Player findOrCreatePlayer(String name) {
         Optional<Player> existingPlayer = playerDao.findByName(name);
 

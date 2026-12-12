@@ -8,6 +8,7 @@ import com.meow.dto.response.FinishedMatchesResponse;
 import com.meow.entity.Player;
 import com.meow.mapper.FinishedMatchMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,7 @@ public class FinishedMatchesService {
         this.finishedMatchMapper = finishedMatchMapper;
     }
 
+    @Transactional
     public void save(Match match) {
         if (!match.isMatchOver()) {
             throw new IllegalStateException("Cannot save an unfinished match");
@@ -45,6 +47,7 @@ public class FinishedMatchesService {
         matchDao.save(finishedMatch);
     }
 
+    @Transactional(readOnly = true)
     public FinishedMatchesResponse findMatches(int page, String playerName) {
         if (page < 0) {
             throw new IllegalArgumentException("Page number cannot be negative");

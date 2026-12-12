@@ -4,7 +4,6 @@ import com.meow.dao.PlayerDao;
 import com.meow.entity.Player;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -20,40 +19,29 @@ public class PlayerDaoImpl implements PlayerDao {
 
     @Override
     public Optional<Player> findByName(String name) {
-        try (Session session = sessionFactory.openSession()) {
-            return session.createQuery("""
-                                    FROM Player
-                                    WHERE name = :name""",
-                            Player.class)
-                    .setParameter("name", name)
-                    .uniqueResultOptional();
-        }
+        Session session = sessionFactory.getCurrentSession();
+
+        return session.createQuery("""
+                                FROM Player
+                                WHERE name = :name""",
+                        Player.class)
+                .setParameter("name", name)
+                .uniqueResultOptional();
     }
 
     @Override
     public Player save(Player player) {
-        try (Session session = sessionFactory.openSession()) {
-            Transaction transaction = session.beginTransaction();
+        Session session = sessionFactory.getCurrentSession();
 
-            try {
-                session.persist(player);
-                transaction.commit();
-            } catch (Exception e) {
-                if (transaction.isActive()) {
-                    transaction.rollback();
-                }
+        session.persist(player);
 
-                throw e;
-            }
-
-            return player;
-        }
+        return player;
     }
 
     @Override
     public Optional<Player> findById(int id) {
-        try (Session session = sessionFactory.openSession()) {
-            return Optional.ofNullable(session.find(Player.class, id));
-        }
+        Session session = sessionFactory.getCurrentSession();
+
+        return Optional.ofNullable(session.find(Player.class, id));
     }
 }
