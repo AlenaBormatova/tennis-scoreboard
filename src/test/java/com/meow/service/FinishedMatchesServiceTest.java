@@ -1,6 +1,7 @@
 package com.meow.service;
 
 import com.meow.dao.MatchDao;
+import com.meow.dao.PlayerDao;
 import com.meow.dto.response.FinishedMatchResponse;
 import com.meow.dto.response.FinishedMatchesResponse;
 import com.meow.entity.Match;
@@ -33,8 +34,9 @@ public class FinishedMatchesServiceTest {
     @BeforeEach
     public void setUp() {
         matchDao = mock(MatchDao.class);
+        PlayerDao playerDao = mock(PlayerDao.class);
         FinishedMatchMapper finishedMatchMapper = new FinishedMatchMapper();
-        finishedMatchesService = new FinishedMatchesService(matchDao, finishedMatchMapper);
+        finishedMatchesService = new FinishedMatchesService(matchDao, playerDao, finishedMatchMapper);
     }
 
     @Test

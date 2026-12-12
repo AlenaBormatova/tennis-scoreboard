@@ -1,7 +1,5 @@
 package com.meow.domain;
 
-import com.meow.entity.Player;
-
 import java.util.Optional;
 
 public class Set {
@@ -14,19 +12,19 @@ public class Set {
     private static final int TIE_BREAK_THRESHOLD = 6;
     private static final int TIE_BREAK_WINNING_GAMES = 7;
 
-    private final Player firstPlayer;
-    private final Player secondPlayer;
+    private final TennisPlayer firstPlayer;
+    private final TennisPlayer secondPlayer;
     private Game currentGame;
     private int firstPlayerGames;
     private int secondPlayerGames;
 
-    public Set(Player firstPlayer, Player secondPlayer) {
+    public Set(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
         currentGame = new Game(firstPlayer, secondPlayer, REGULAR_GAME_MIN_POINTS, MIN_POINT_LEAD, false);
     }
 
-    public void awardPoint(Player player) {
+    public void awardPoint(TennisPlayer player) {
         if (isSetOver()) {
             throw new IllegalStateException("Set over");
         }
@@ -35,7 +33,7 @@ public class Set {
 
         if (currentGame.isGameOver()) {
 
-            Player winner = currentGame.determineWinner()
+            TennisPlayer winner = currentGame.determineWinner()
                     .orElseThrow(() -> new IllegalStateException("Completed game must have a winner"));
 
             if (winner.equals(firstPlayer)) {
@@ -54,7 +52,7 @@ public class Set {
         }
     }
 
-    public Optional<Player> determineWinner() {
+    public Optional<TennisPlayer> determineWinner() {
         if (!isSetOver()) {
             return Optional.empty();
         }
@@ -73,11 +71,11 @@ public class Set {
                 || (secondPlayerGames == TIE_BREAK_WINNING_GAMES && firstPlayerGames == TIE_BREAK_THRESHOLD);
     }
 
-    public String getScore(Player player) {
+    public String getScore(TennisPlayer player) {
         return currentGame.getScore(player);
     }
 
-    public int getGames(Player player) {
+    public int getGames(TennisPlayer player) {
         if (player.equals(firstPlayer)) {
             return firstPlayerGames;
         }

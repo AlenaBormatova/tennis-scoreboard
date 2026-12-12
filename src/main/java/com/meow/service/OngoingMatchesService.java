@@ -1,6 +1,7 @@
 package com.meow.service;
 
 import com.meow.domain.Match;
+import com.meow.domain.TennisPlayer;
 import com.meow.dto.response.MatchScoreResponse;
 import com.meow.entity.Player;
 import com.meow.exception.MatchNotFoundException;
@@ -24,7 +25,10 @@ public class OngoingMatchesService {
 
     public UUID createMatch(Player firstPlayer, Player secondPlayer) {
 
-        Match match = new Match(firstPlayer, secondPlayer);
+        TennisPlayer firstTennisPlayer = new TennisPlayer(firstPlayer.getId(), firstPlayer.getName());
+        TennisPlayer secondTennisPlayer = new TennisPlayer(secondPlayer.getId(), secondPlayer.getName());
+
+        Match match = new Match(firstTennisPlayer, secondTennisPlayer);
         UUID uuid = UUID.randomUUID();
 
         ongoingMatches.put(uuid, match);
@@ -56,14 +60,14 @@ public class OngoingMatchesService {
         synchronized (match) {
             validateMatchExists(uuid);
 
-            Player firstPlayer = match.getFirstPlayer();
-            Player secondPlayer = match.getSecondPlayer();
+            TennisPlayer firstPlayer = match.getFirstPlayer();
+            TennisPlayer secondPlayer = match.getSecondPlayer();
 
-            Player pointWinner;
+            TennisPlayer pointWinner;
 
-            if (firstPlayer.getName().equals(playerName)) {
+            if (firstPlayer.name().equals(playerName)) {
                 pointWinner = firstPlayer;
-            } else if (secondPlayer.getName().equals(playerName)) {
+            } else if (secondPlayer.name().equals(playerName)) {
                 pointWinner = secondPlayer;
             } else {
                 throw new PlayerNotInMatchException("Player is not a participant in the match");

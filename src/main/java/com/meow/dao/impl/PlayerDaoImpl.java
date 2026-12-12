@@ -49,4 +49,11 @@ public class PlayerDaoImpl implements PlayerDao {
             return player;
         }
     }
+
+    @Override
+    public Optional<Player> findById(int id) {
+        try (Session session = sessionFactory.openSession()) {
+            return Optional.ofNullable(session.find(Player.class, id));
+        }
+    }
 }

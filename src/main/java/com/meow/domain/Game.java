@@ -1,6 +1,5 @@
 package com.meow.domain;
 
-import com.meow.entity.Player;
 import lombok.Getter;
 
 import java.util.Optional;
@@ -9,8 +8,8 @@ public class Game {
 
     private static final int ADVANTAGE_LEAD = 1;
 
-    private final Player firstPlayer;
-    private final Player secondPlayer;
+    private final TennisPlayer firstPlayer;
+    private final TennisPlayer secondPlayer;
     private final int minPointsToWin;
     private final int minPointLead;
     @Getter
@@ -19,7 +18,7 @@ public class Game {
     private int secondPlayerPoints;
 
 
-    public Game(Player firstPlayer, Player secondPlayer, int minPointsToWin, int minPointLead, boolean isTieBreak) {
+    public Game(TennisPlayer firstPlayer, TennisPlayer secondPlayer, int minPointsToWin, int minPointLead, boolean isTieBreak) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
         this.minPointsToWin = minPointsToWin;
@@ -27,7 +26,7 @@ public class Game {
         this.isTieBreak = isTieBreak;
     }
 
-    public void awardPoint(Player player) {
+    public void awardPoint(TennisPlayer player) {
         if (isGameOver()) {
             throw new IllegalStateException("Game over");
         }
@@ -41,7 +40,7 @@ public class Game {
         }
     }
 
-    public Optional<Player> determineWinner() {
+    public Optional<TennisPlayer> determineWinner() {
         if (!isGameOver()) {
             return Optional.empty();
         }
@@ -58,7 +57,7 @@ public class Game {
                 || (secondPlayerPoints >= minPointsToWin && (secondPlayerPoints - firstPlayerPoints >= minPointLead));
     }
 
-    public String getScore(Player player) {
+    public String getScore(TennisPlayer player) {
         if (isTieBreak) {
             return String.valueOf(getPoints(player));
         }
@@ -81,7 +80,7 @@ public class Game {
         }
     }
 
-    private int getPoints(Player player) {
+    private int getPoints(TennisPlayer player) {
         if (player.equals(firstPlayer)) {
             return firstPlayerPoints;
         }
@@ -93,7 +92,7 @@ public class Game {
         throw new IllegalArgumentException("Player is not a participant");
     }
 
-    private int getOpponentPoints(Player player) {
+    private int getOpponentPoints(TennisPlayer player) {
         if (player.equals(firstPlayer)) {
             return secondPlayerPoints;
         }

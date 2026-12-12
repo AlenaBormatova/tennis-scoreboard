@@ -1,6 +1,7 @@
 package com.meow.service;
 
 import com.meow.dao.MatchDao;
+import com.meow.dao.PlayerDao;
 import com.meow.domain.Match;
 import com.meow.dto.response.FinishedMatchResponse;
 import com.meow.dto.response.FinishedMatchesResponse;
@@ -17,10 +18,12 @@ public class FinishedMatchesService {
     private static final int PAGE_SIZE = 10;
 
     private final MatchDao matchDao;
+    private final PlayerDao playerDao;
     private final FinishedMatchMapper finishedMatchMapper;
 
-    public FinishedMatchesService(MatchDao matchDao, FinishedMatchMapper finishedMatchMapper) {
+    public FinishedMatchesService(MatchDao matchDao, PlayerDao playerDao, FinishedMatchMapper finishedMatchMapper) {
         this.matchDao = matchDao;
+        this.playerDao = playerDao;
         this.finishedMatchMapper = finishedMatchMapper;
     }
 
@@ -29,12 +32,16 @@ public class FinishedMatchesService {
             throw new IllegalStateException("Cannot save an unfinished match");
         }
 
-        Player firstPlayer = match.getFirstPlayer();
-        Player secondPlayer = match.getSecondPlayer();
-        Player winner = match.determineWinner().orElseThrow();
+        int firstPlayerId = match.getFirstPlayer().id();
+        Player firstPlayer = playerDao.findById(firstPlayerId).orElseThrow();
+
+        int secondPlayerId = match.getSecondPlayer().id();
+        Player secondPlayer = playerDao.findById(secondPlayerId).orElseThrow();
+
+        int winnerId = match.determineWinner().orElseThrow().id();
+        Player winner = winnerId == firstPlayerId ? firstPlayer : secondPlayer;
 
         com.meow.entity.Match finishedMatch = new com.meow.entity.Match(firstPlayer, secondPlayer, winner);
-
         matchDao.save(finishedMatch);
     }
 

@@ -1,6 +1,5 @@
 package com.meow.domain;
 
-import com.meow.entity.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,14 +12,14 @@ public class SetTest {
 
     private static final int POINTS_TO_WIN_GAME = 4;
 
-    private Player firstPlayer;
-    private Player secondPlayer;
+    private TennisPlayer firstPlayer;
+    private TennisPlayer secondPlayer;
     private Set set;
 
     @BeforeEach
     void setUp() {
-        firstPlayer = new Player("Anna");
-        secondPlayer = new Player("Maria");
+        firstPlayer = new TennisPlayer(1, "Anna");
+        secondPlayer = new TennisPlayer(2, "Maria");
 
         set = new Set(firstPlayer, secondPlayer);
     }
@@ -139,7 +138,7 @@ public class SetTest {
 
     @Test
     void shouldThrowExceptionWhenGettingGamesOfUnknownPlayer() {
-        Player unknownPlayer = new Player("Fedor");
+        TennisPlayer unknownPlayer = new TennisPlayer(3, "Fedor");
 
         assertThrows(IllegalArgumentException.class, () -> set.getGames(unknownPlayer));
     }
@@ -176,13 +175,13 @@ public class SetTest {
         assertTrue(set.determineWinner().isEmpty());
     }
 
-    private void awardRegularGames(Player player, int games) {
+    private void awardRegularGames(TennisPlayer player, int games) {
         for (int i = 0; i < games; i++) {
             awardPoints(player, POINTS_TO_WIN_GAME);
         }
     }
 
-    private void awardPoints(Player player, int points) {
+    private void awardPoints(TennisPlayer player, int points) {
         for (int i = 0; i < points; i++) {
             set.awardPoint(player);
         }

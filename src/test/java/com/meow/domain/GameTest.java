@@ -1,6 +1,5 @@
 package com.meow.domain;
 
-import com.meow.entity.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -13,13 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class GameTest {
 
-    private Player firstPlayer;
-    private Player secondPlayer;
+    private TennisPlayer firstPlayer;
+    private TennisPlayer secondPlayer;
 
     @BeforeEach
     void setUp() {
-        firstPlayer = new Player("Anna");
-        secondPlayer = new Player("Maria");
+        firstPlayer = new TennisPlayer(1, "Anna");
+        secondPlayer = new TennisPlayer(2, "Maria");
     }
 
     @ParameterizedTest
@@ -159,7 +158,7 @@ public class GameTest {
 
     @Test
     void shouldThrowExceptionWhenAwardingPointToUnknownPlayer() {
-        Player unknownPlayer = new Player("Fedor");
+        TennisPlayer unknownPlayer = new TennisPlayer(3, "Fedor");
         Game game = createRegularGame();
 
         assertThrows(IllegalArgumentException.class, () -> game.awardPoint(unknownPlayer));
@@ -167,7 +166,7 @@ public class GameTest {
 
     @Test
     void shouldThrowExceptionWhenGettingScoreOfUnknownPlayer() {
-        Player unknownPlayer = new Player("Fedor");
+        TennisPlayer unknownPlayer = new TennisPlayer(3, "Fedor");
         Game game = createRegularGame();
 
         assertThrows(IllegalArgumentException.class, () -> game.getScore(unknownPlayer));
@@ -181,7 +180,7 @@ public class GameTest {
         return new Game(firstPlayer, secondPlayer, 7, 2, true);
     }
 
-    private void awardPoints(Game game, Player player, int points) {
+    private void awardPoints(Game game, TennisPlayer player, int points) {
         for (int i = 0; i < points; i++) {
             game.awardPoint(player);
         }

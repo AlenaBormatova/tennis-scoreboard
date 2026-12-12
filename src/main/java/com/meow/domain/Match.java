@@ -1,6 +1,5 @@
 package com.meow.domain;
 
-import com.meow.entity.Player;
 import com.meow.exception.MatchAlreadyOverException;
 import lombok.Getter;
 
@@ -11,20 +10,20 @@ public class Match {
     private static final int MIN_SETS_TO_WIN = 2;
 
     @Getter
-    private final Player firstPlayer;
+    private final TennisPlayer firstPlayer;
     @Getter
-    private final Player secondPlayer;
+    private final TennisPlayer secondPlayer;
     private Set currentSet;
     private int firstPlayerSets;
     private int secondPlayerSets;
 
-    public Match(Player firstPlayer, Player secondPlayer) {
+    public Match(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
         currentSet = new Set(firstPlayer, secondPlayer);
     }
 
-    public void awardPoint(Player player) {
+    public void awardPoint(TennisPlayer player) {
         if (isMatchOver()) {
             throw new MatchAlreadyOverException("Match over");
         }
@@ -33,7 +32,7 @@ public class Match {
 
         if (currentSet.isSetOver()) {
 
-            Player winner = currentSet.determineWinner()
+            TennisPlayer winner = currentSet.determineWinner()
                     .orElseThrow(() -> new IllegalStateException("Completed set must have a winner"));
 
             if (winner.equals(firstPlayer)) {
@@ -48,7 +47,7 @@ public class Match {
         }
     }
 
-    public Optional<Player> determineWinner() {
+    public Optional<TennisPlayer> determineWinner() {
         if (!isMatchOver()) {
             return Optional.empty();
         }
@@ -65,7 +64,7 @@ public class Match {
         return firstPlayerSets >= MIN_SETS_TO_WIN || secondPlayerSets >= MIN_SETS_TO_WIN;
     }
 
-    public int getSets(Player player) {
+    public int getSets(TennisPlayer player) {
         if (player.equals(firstPlayer)) {
             return firstPlayerSets;
         }
@@ -77,11 +76,11 @@ public class Match {
         throw new IllegalArgumentException("Player is not a participant");
     }
 
-    public int getGames(Player player) {
+    public int getGames(TennisPlayer player) {
         return currentSet.getGames(player);
     }
 
-    public String getScore(Player player) {
+    public String getScore(TennisPlayer player) {
         return currentSet.getScore(player);
     }
 
