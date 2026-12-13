@@ -111,7 +111,7 @@ public class FinishedMatchesServiceTest {
     @Test
     void shouldReturnEmptyListWhenPageIsOutOfRange() {
         when(matchDao.count()).thenReturn(23L);
-        when(matchDao.findAll(5, 10)).thenReturn(List.of());
+        when(matchDao.findAll(50, 10)).thenReturn(List.of());
 
         FinishedMatchesResponse response = finishedMatchesService.findMatches(5, null);
 
@@ -119,7 +119,7 @@ public class FinishedMatchesServiceTest {
         assertEquals(5, response.currentPage());
         assertEquals(3, response.totalPages());
 
-        verify(matchDao).findAll(5, 10);
+        verify(matchDao).findAll(50, 10);
     }
 
     @Test

@@ -18,12 +18,10 @@ public class MatchDaoImpl implements MatchDao {
     }
 
     @Override
-    public Match save(Match match) {
+    public void save(Match match) {
         Session session = sessionFactory.getCurrentSession();
 
         session.persist(match);
-
-        return match;
     }
 
     @Override

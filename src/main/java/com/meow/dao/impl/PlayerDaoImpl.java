@@ -30,12 +30,10 @@ public class PlayerDaoImpl implements PlayerDao {
     }
 
     @Override
-    public Player save(Player player) {
+    public void save(Player player) {
         Session session = sessionFactory.getCurrentSession();
 
         session.persist(player);
-
-        return player;
     }
 
     @Override

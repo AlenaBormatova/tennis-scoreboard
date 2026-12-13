@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface MatchDao {
 
-    Match save(Match match);
+    void save(Match match);
 
     List<Match> findAll(int offset, int limit);
 
