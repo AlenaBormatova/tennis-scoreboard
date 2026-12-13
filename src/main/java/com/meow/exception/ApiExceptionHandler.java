@@ -70,6 +70,11 @@ public class ApiExceptionHandler {
         return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Database access error");
     }
 
+    @ExceptionHandler(SamePlayerNamesException.class)
+    public ResponseEntity<ErrorResponse> handleSamePlayerNamesException(SamePlayerNamesException exception) {
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
     private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatusCode status, String message) {
         ErrorResponse response = new ErrorResponse(message);
         return ResponseEntity.status(status).body(response);

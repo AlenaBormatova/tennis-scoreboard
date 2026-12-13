@@ -6,6 +6,7 @@ import com.meow.dto.response.MatchScoreResponse;
 import com.meow.entity.Player;
 import com.meow.exception.MatchNotFoundException;
 import com.meow.exception.PlayerNotInMatchException;
+import com.meow.exception.SamePlayerNamesException;
 import com.meow.mapper.MatchScoreMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,8 +23,16 @@ public class OngoingMatchesService {
     private final Map<UUID, Match> ongoingMatches = new ConcurrentHashMap<>();
     private final MatchScoreMapper matchScoreMapper;
     private final FinishedMatchesService finishedMatchesService;
+    private final PlayerService playerService;
 
-    public UUID createMatch(Player firstPlayer, Player secondPlayer) {
+    public UUID createMatch(String firstPlayerName, String secondPlayerName) {
+        firstPlayerName = firstPlayerName.strip();
+        secondPlayerName = secondPlayerName.strip();
+
+        validateDifferentPlayers(firstPlayerName, secondPlayerName);
+
+        Player firstPlayer = playerService.findOrCreatePlayer(firstPlayerName);
+        Player secondPlayer = playerService.findOrCreatePlayer(secondPlayerName);
 
         TennisPlayer firstTennisPlayer = new TennisPlayer(firstPlayer.getId(), firstPlayer.getName());
         TennisPlayer secondTennisPlayer = new TennisPlayer(secondPlayer.getId(), secondPlayer.getName());
@@ -34,14 +43,6 @@ public class OngoingMatchesService {
         ongoingMatches.put(uuid, match);
 
         return uuid;
-    }
-
-    public Optional<Match> getMatch(UUID uuid) {
-        return Optional.ofNullable(ongoingMatches.get(uuid));
-    }
-
-    public void removeMatch(UUID uuid) {
-        ongoingMatches.remove(uuid);
     }
 
     public MatchScoreResponse getMatchScore(UUID uuid) {
@@ -84,6 +85,14 @@ public class OngoingMatchesService {
         }
     }
 
+    private Optional<Match> getMatch(UUID uuid) {
+        return Optional.ofNullable(ongoingMatches.get(uuid));
+    }
+
+    private void removeMatch(UUID uuid) {
+        ongoingMatches.remove(uuid);
+    }
+
     private void validateMatchExists(UUID uuid) {
         if (!ongoingMatches.containsKey(uuid)) {
             throw new MatchNotFoundException("Match not found");
@@ -93,5 +102,11 @@ public class OngoingMatchesService {
     private Match getMatchOrThrow(UUID uuid) {
         return getMatch(uuid)
                 .orElseThrow(() -> new MatchNotFoundException("Match not found"));
+    }
+
+    private void validateDifferentPlayers(String firstPlayerName, String secondPlayerName) {
+        if (firstPlayerName.equals(secondPlayerName)) {
+            throw new SamePlayerNamesException("Player names must be different");
+        }
     }
 }
