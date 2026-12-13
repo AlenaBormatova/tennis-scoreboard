@@ -31,10 +31,10 @@ public class FinishedMatchesService {
         }
 
         int firstPlayerId = match.getFirstPlayer().id();
-        Player firstPlayer = playerDao.findById(firstPlayerId).orElseThrow();
+        Player firstPlayer = playerDao.getReferenceById(firstPlayerId);
 
         int secondPlayerId = match.getSecondPlayer().id();
-        Player secondPlayer = playerDao.findById(secondPlayerId).orElseThrow();
+        Player secondPlayer = playerDao.getReferenceById(secondPlayerId);
 
         int winnerId = match.determineWinner().orElseThrow().id();
         Player winner = winnerId == firstPlayerId ? firstPlayer : secondPlayer;

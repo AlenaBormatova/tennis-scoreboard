@@ -35,9 +35,9 @@ public class PlayerDaoImpl implements PlayerDao {
     }
 
     @Override
-    public Optional<Player> findById(int id) {
+    public Player getReferenceById(int id) {
         Session session = sessionFactory.getCurrentSession();
 
-        return Optional.ofNullable(session.find(Player.class, id));
+        return session.getReference(Player.class, id);
     }
 }

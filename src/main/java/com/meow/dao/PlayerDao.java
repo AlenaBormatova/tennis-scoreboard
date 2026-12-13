@@ -10,5 +10,5 @@ public interface PlayerDao {
 
     void save(Player player);
 
-    Optional<Player> findById(int id);
+    Player getReferenceById(int id);
 }
