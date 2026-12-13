@@ -8,9 +8,9 @@ public interface MatchDao {
 
     Match save(Match match);
 
-    List<Match> findAll(int page, int pageSize);
+    List<Match> findAll(int offset, int limit);
 
-    List<Match> findByPlayerName(String name, int page, int pageSize);
+    List<Match> findByPlayerName(String name, int offset, int limit);
 
     Long count();
 

@@ -27,7 +27,7 @@ public class MatchDaoImpl implements MatchDao {
     }
 
     @Override
-    public List<Match> findAll(int page, int pageSize) {
+    public List<Match> findAll(int offset, int limit) {
         Session session = sessionFactory.getCurrentSession();
 
         return session.createQuery("""
@@ -38,13 +38,13 @@ public class MatchDaoImpl implements MatchDao {
                                 JOIN FETCH m.winner
                                 ORDER BY m.id""",
                         Match.class)
-                .setFirstResult(page * pageSize)
-                .setMaxResults(pageSize)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 
     @Override
-    public List<Match> findByPlayerName(String name, int page, int pageSize) {
+    public List<Match> findByPlayerName(String name, int offset, int limit) {
         Session session = sessionFactory.getCurrentSession();
 
         return session.createQuery(
@@ -58,8 +58,8 @@ public class MatchDaoImpl implements MatchDao {
                                 ORDER BY m.id""",
                         Match.class)
                 .setParameter("name", "%" + name + "%")
-                .setFirstResult(page * pageSize)
-                .setMaxResults(pageSize)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 

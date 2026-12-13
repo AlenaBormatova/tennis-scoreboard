@@ -53,14 +53,16 @@ public class FinishedMatchesService {
             throw new IllegalArgumentException("Page number cannot be negative");
         }
 
+        int offset = page * PAGE_SIZE;
+
         List<com.meow.entity.Match> matches;
         long totalMatches;
 
         if (playerName == null || playerName.isBlank()) {
-            matches = matchDao.findAll(page, PAGE_SIZE);
+            matches = matchDao.findAll(offset, PAGE_SIZE);
             totalMatches = matchDao.count();
         } else {
-            matches = matchDao.findByPlayerName(playerName, page, PAGE_SIZE);
+            matches = matchDao.findByPlayerName(playerName, offset, PAGE_SIZE);
             totalMatches = matchDao.countByPlayerName(playerName);
         }
 
