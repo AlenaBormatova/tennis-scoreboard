@@ -1,5 +1,6 @@
 package com.meow.config;
 
+import lombok.RequiredArgsConstructor;
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,13 +13,10 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @Configuration
 @EnableTransactionManagement
+@RequiredArgsConstructor
 public class HibernateConfig {
 
     private final Environment environment;
-
-    public HibernateConfig(Environment environment) {
-        this.environment = environment;
-    }
 
     @Bean
     @DependsOn("flyway")

@@ -7,6 +7,7 @@ import com.meow.dto.response.FinishedMatchResponse;
 import com.meow.dto.response.FinishedMatchesResponse;
 import com.meow.entity.Player;
 import com.meow.mapper.FinishedMatchMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class FinishedMatchesService {
 
     private static final int PAGE_SIZE = 10;
@@ -21,12 +23,6 @@ public class FinishedMatchesService {
     private final MatchDao matchDao;
     private final PlayerDao playerDao;
     private final FinishedMatchMapper finishedMatchMapper;
-
-    public FinishedMatchesService(MatchDao matchDao, PlayerDao playerDao, FinishedMatchMapper finishedMatchMapper) {
-        this.matchDao = matchDao;
-        this.playerDao = playerDao;
-        this.finishedMatchMapper = finishedMatchMapper;
-    }
 
     @Transactional
     public void save(Match match) {

@@ -1,18 +1,16 @@
 package com.meow.config;
 
+import lombok.RequiredArgsConstructor;
 import org.flywaydb.core.Flyway;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 
 @Configuration
+@RequiredArgsConstructor
 public class FlywayConfig {
 
     private final Environment environment;
-
-    public FlywayConfig(Environment environment) {
-        this.environment = environment;
-    }
 
     @Bean
     public Flyway flyway() {

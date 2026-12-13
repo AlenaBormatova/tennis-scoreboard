@@ -2,6 +2,7 @@ package com.meow.dao.impl;
 
 import com.meow.dao.MatchDao;
 import com.meow.entity.Match;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
@@ -9,13 +10,10 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
+@RequiredArgsConstructor
 public class MatchDaoImpl implements MatchDao {
 
     private final SessionFactory sessionFactory;
-
-    public MatchDaoImpl(SessionFactory sessionFactory) {
-        this.sessionFactory = sessionFactory;
-    }
 
     @Override
     public void save(Match match) {

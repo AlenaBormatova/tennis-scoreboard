@@ -8,6 +8,7 @@ import com.meow.dto.response.MatchScoreResponse;
 import com.meow.service.FinishedMatchesService;
 import com.meow.service.OngoingMatchesService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,15 +23,11 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/matches")
+@RequiredArgsConstructor
 public class MatchController {
 
     private final OngoingMatchesService ongoingMatchesService;
     private final FinishedMatchesService finishedMatchesService;
-
-    public MatchController(OngoingMatchesService ongoingMatchesService, FinishedMatchesService finishedMatchesService) {
-        this.ongoingMatchesService = ongoingMatchesService;
-        this.finishedMatchesService = finishedMatchesService;
-    }
 
     @PostMapping
     public ResponseEntity<CreateMatchResponse> createMatch(@Valid @RequestBody CreateMatchRequest request) {
