@@ -2,16 +2,14 @@ package com.meow.mapper;
 
 import com.meow.dto.response.FinishedMatchResponse;
 import com.meow.entity.Match;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class FinishedMatchMapper {
+@Mapper(componentModel = "spring")
+public interface FinishedMatchMapper {
 
-    public FinishedMatchResponse toDto(Match match) {
-        String firstPlayerName = match.getFirstPlayer().getName();
-        String secondPlayerName = match.getSecondPlayer().getName();
-        String winnerName = match.getWinner().getName();
-
-        return new FinishedMatchResponse(firstPlayerName, secondPlayerName, winnerName);
-    }
+    @Mapping(source = "firstPlayer.name", target = "firstPlayerName")
+    @Mapping(source = "secondPlayer.name", target = "secondPlayerName")
+    @Mapping(source = "winner.name", target = "winnerName")
+    FinishedMatchResponse toDto(Match match);
 }

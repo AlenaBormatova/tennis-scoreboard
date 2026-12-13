@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
@@ -35,7 +36,7 @@ public class FinishedMatchesServiceTest {
     public void setUp() {
         matchDao = mock(MatchDao.class);
         PlayerDao playerDao = mock(PlayerDao.class);
-        FinishedMatchMapper finishedMatchMapper = new FinishedMatchMapper();
+        FinishedMatchMapper finishedMatchMapper = Mappers.getMapper(FinishedMatchMapper.class);
         finishedMatchesService = new FinishedMatchesService(matchDao, playerDao, finishedMatchMapper);
     }
 

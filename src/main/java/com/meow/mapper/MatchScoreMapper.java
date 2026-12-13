@@ -4,26 +4,18 @@ import com.meow.domain.Match;
 import com.meow.domain.TennisPlayer;
 import com.meow.dto.response.MatchScoreResponse;
 import com.meow.dto.response.PlayerScoreResponse;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class MatchScoreMapper {
+@Mapper(componentModel = "spring")
+public abstract class MatchScoreMapper {
 
-    public MatchScoreResponse toDto(Match match) {
-        PlayerScoreResponse firstPlayer = toPlayerScoreDto(match, match.getFirstPlayer());
-        PlayerScoreResponse secondPlayer = toPlayerScoreDto(match, match.getSecondPlayer());
-        String winnerName = match.determineWinner()
-                .map(TennisPlayer::name)
-                .orElse(null);
+    @Mapping(target = "firstPlayer", expression = "java(toPlayerScoreDto(match, match.getFirstPlayer()))")
+    @Mapping(target = "secondPlayer", expression = "java(toPlayerScoreDto(match, match.getSecondPlayer()))")
+    @Mapping(target = "winnerName", expression = "java(getWinnerName(match))")
+    public abstract MatchScoreResponse toDto(Match match);
 
-        return new MatchScoreResponse(
-                firstPlayer,
-                secondPlayer,
-                winnerName
-        );
-    }
-
-    private PlayerScoreResponse toPlayerScoreDto(Match match, TennisPlayer player) {
+    protected PlayerScoreResponse toPlayerScoreDto(Match match, TennisPlayer player) {
         String name = player.name();
         int games = match.getGames(player);
         int sets = match.getSets(player);
@@ -39,5 +31,11 @@ public class MatchScoreMapper {
         }
 
         return new PlayerScoreResponse(name, points, games, sets, tieBreakPoints);
+    }
+
+    protected String getWinnerName(Match match) {
+        return match.determineWinner()
+                .map(TennisPlayer::name)
+                .orElse(null);
     }
 }
