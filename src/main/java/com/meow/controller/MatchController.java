@@ -32,8 +32,8 @@ public class MatchController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CreateMatchResponse createMatch(@Valid @RequestBody CreateMatchRequest request) {
-        String firstPlayerName = request.getFirstPlayerName();
-        String secondPlayerName = request.getSecondPlayerName();
+        String firstPlayerName = request.firstPlayerName();
+        String secondPlayerName = request.secondPlayerName();
 
         UUID uuid = ongoingMatchesService.createMatch(firstPlayerName, secondPlayerName);
 
@@ -47,7 +47,7 @@ public class MatchController {
 
     @PostMapping("/{uuid}/point")
     public MatchScoreResponse awardPoint(@PathVariable("uuid") UUID uuid, @Valid @RequestBody AwardPointRequest request) {
-        return ongoingMatchesService.awardPoint(uuid, request.getName());
+        return ongoingMatchesService.awardPoint(uuid, request.name());
     }
 
     @GetMapping
