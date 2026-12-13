@@ -33,6 +33,9 @@ public class MatchDaoImpl implements MatchDao {
         return session.createQuery("""
                                 SELECT m
                                 FROM Match m
+                                JOIN FETCH m.firstPlayer
+                                JOIN FETCH m.secondPlayer
+                                JOIN FETCH m.winner
                                 ORDER BY m.id""",
                         Match.class)
                 .setFirstResult(page * pageSize)
@@ -47,6 +50,9 @@ public class MatchDaoImpl implements MatchDao {
         return session.createQuery(
                         """
                                 FROM Match m
+                                JOIN FETCH m.firstPlayer
+                                JOIN FETCH m.secondPlayer
+                                JOIN FETCH m.winner
                                 WHERE LOWER(m.firstPlayer.name) LIKE LOWER(:name)
                                 OR LOWER(m.secondPlayer.name) LIKE LOWER(:name)
                                 ORDER BY m.id""",
