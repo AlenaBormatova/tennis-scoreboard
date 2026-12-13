@@ -1,6 +1,7 @@
 package com.meow.exception;
 
 import com.meow.dto.response.ErrorResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -16,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
@@ -66,7 +68,8 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<ErrorResponse> handleDataAccessException() {
+    public ResponseEntity<ErrorResponse> handleDataAccessException(DataAccessException exception) {
+        log.error("Database access error", exception);
         return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Database access error");
     }
 
