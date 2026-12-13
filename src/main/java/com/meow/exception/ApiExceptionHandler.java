@@ -1,6 +1,7 @@
 package com.meow.exception;
 
 import com.meow.dto.response.ErrorResponse;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -62,6 +63,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleHttpMessageNotReadableException() {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "Invalid request body");
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<ErrorResponse> handleDataAccessException() {
+        return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Database access error");
     }
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatusCode status, String message) {
