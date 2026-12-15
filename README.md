@@ -24,7 +24,7 @@
 - JUnit 5, Mockito
 - SLF4J, Logback
 - HTML, CSS, JavaScript
-- Docker
+- Docker, Docker Compose
 
 ## API
 
@@ -56,7 +56,39 @@
 - Подсчёт сетов в матче и определение победителя
 - Работа сервиса завершённых матчей
 
-## Запуск
+## Запуск через Docker
+
+Для запуска необходимы Docker и Docker Compose.
+
+В корневой директории проекта выполнить:
+
+```bash
+docker compose up --build -d
+```
+
+Приложение будет доступно по адресу:
+
+[http://localhost:8080/tennis-scoreboard/](http://localhost:8080/tennis-scoreboard/)
+
+PostgreSQL и Tomcat запускаются автоматически. Миграции базы данных выполняются с помощью Flyway.
+
+Данные завершённых матчей сохраняются в Docker Volume.
+
+Остановка приложения с сохранением данных:
+
+```bash
+docker compose down
+```
+
+Остановка приложения с полным удалением данных:
+
+```bash
+docker compose down -v
+```
+
+Параметры подключения к PostgreSQL в `compose.yaml` предназначены только для локального демонстрационного окружения.
+
+## Ручное развёртывание
 
 ### 1. Настройка базы данных
 
@@ -66,7 +98,9 @@
 
 ### 2. Настройка подключения
 
-Указать параметры подключения к базе данных в конфигурации контекста приложения Tomcat:
+Указать параметры подключения к базе данных в файле конфигурации контекста Tomcat:
+
+`conf/Catalina/localhost/tennis-scoreboard.xml`
 
 | Параметр | Описание |
 |----------|----------|
@@ -78,7 +112,9 @@
 
 ### 3. Сборка проекта
 
-`mvn clean package`
+```bash
+mvn clean package
+```
 
 ### 4. Развёртывание
 
@@ -86,7 +122,7 @@
 
 Открыть приложение по адресу:
 
-`http://localhost:8080/tennis-scoreboard/`
+[http://localhost:8080/tennis-scoreboard/](http://localhost:8080/tennis-scoreboard/)
 
 ## Демо
 
