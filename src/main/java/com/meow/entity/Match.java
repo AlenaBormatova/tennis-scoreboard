@@ -12,10 +12,21 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "matches")
+@Table(name = "matches") // "matches" является зарезервированным словом в некоторых СУБД.
+    // Здесь проблем не будет, но лучше не выбирать такие названия. (см. файл "sql-keywords.md" в этом же пакете)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Match {
+
+    // Колонки игроков и победителя в `@JoinColumn` названы `player1`, `player2`, `winner`.
+        // Для колонок, хранящих внешний ключ, уместно добавлять суффикс `_id`,
+        // чтобы было очевидно, что в них хранится идентификатор, а не какая-то другая информация.
+
+    // Связи `@ManyToOne` не имеют явного указания о стратегии загрузки.
+        // По умолчанию для `@ManyToOne` используется `FetchType.EAGER`,
+        // что приводит к немедленной загрузке связанных сущностей при загрузке `Match`.
+        // Это может вызывать проблемы производительности (N+1 запросов) и излишнюю загрузку данных,
+        // особенно если связанные объекты не всегда нужны.
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

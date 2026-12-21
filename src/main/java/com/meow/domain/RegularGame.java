@@ -9,6 +9,7 @@ public class RegularGame implements Game {
     private GamePoint firstPlayerPoints = GamePoint.LOVE;
     private GamePoint secondPlayerPoints = GamePoint.LOVE;
 
+    // Можно использовать @RequiredArgsConstructor над классом вместо самописного конструктора.
     public RegularGame(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
@@ -16,12 +17,25 @@ public class RegularGame implements Game {
 
     @Override
     public void awardPoint(TennisPlayer player) {
+
+        // Эту проверку можно вынести во вспомогательный метод (например, checkIsFinished()),
+            // тогда код метода будет читаться ещё лучше.
         if (isGameOver()) {
+
+            // В приложении есть специальное исключение MatchAlreadyOverException — можно использовать его вместо IllegalStateException.
             throw new IllegalStateException("Game over");
         }
 
+        // Логика для каждого игрока дублируется по сути — это нарушение принципа Не повторяйся (DRY).
+            // Стоит придумать как вынести её во вспомогательный метод и переиспользовать.
         if (player.equals(firstPlayer)) {
             firstPlayerPoints = calculateNextPoint(firstPlayerPoints, secondPlayerPoints);
+
+            // Сейчас переход из состояния 40:AD в 40:40 размазан между calculateNextPointFromForty()
+                // и внешним условием if (secondPlayerPoints == GamePoint.ADVANTAGE) — порядок этих двух строк критичен,
+                // и при его изменении логика сломается.
+                // Если убрать фиктивный GamePoint.WIN и хранить победителя в отдельном поле (private TennisPlayer winner),
+                // логику начисления очка можно сделать единой для обоих игроков.
             if (secondPlayerPoints == GamePoint.ADVANTAGE) {
                 secondPlayerPoints = GamePoint.FORTY;
             }
@@ -31,6 +45,11 @@ public class RegularGame implements Game {
                 firstPlayerPoints = GamePoint.FORTY;
             }
         } else {
+
+            // Проверку на участие игрока в матче можно сделать более явной, вынести во вспомогательный метод
+                // и выполнять в самом начале этого метода, а не в остаточном else.
+                // Это так же позволит переиспользовать его в методе getPoints().
+            // В приложении есть специальное исключение PlayerNotInMatchException — можно использовать его вместо IllegalArgumentException.
             throw new IllegalArgumentException("Player is not a participant");
         }
     }
@@ -72,16 +91,20 @@ public class RegularGame implements Game {
             return secondPlayerPoints;
         }
 
+        // В приложении есть специальное исключение PlayerNotInMatchException — можно использовать его вместо IllegalArgumentException.
         throw new IllegalArgumentException("Player is not a participant");
     }
 
-    private GamePoint calculateNextPoint(GamePoint points, GamePoint opponentPoints) {
+    // Можно getNextPoint
+    private GamePoint calculateNextPoint(GamePoint points, GamePoint opponentPoints) { // Первый аргумент можно назвать winnerPoints или playerPoints
         return switch (points) {
             case LOVE -> GamePoint.FIFTEEN;
             case FIFTEEN -> GamePoint.THIRTY;
             case THIRTY -> GamePoint.FORTY;
             case FORTY -> calculateNextPointFromForty(opponentPoints);
             case ADVANTAGE -> GamePoint.WIN;
+
+            // В приложении есть специальное исключение MatchAlreadyOverException — можно использовать его вместо IllegalStateException.
             case WIN -> throw new IllegalStateException("Game over");
         };
     }

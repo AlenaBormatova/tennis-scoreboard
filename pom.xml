@@ -10,8 +10,15 @@
     <packaging>war</packaging>
 
     <properties>
+        <!-- В maven-compiler-plugin ниже уже используется <release>21</release>,
+             поэтому вместо source и target достаточно задать одно стандартное свойство: -->
+        <!-- <maven.compiler.release>21</maven.compiler.release> -->
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+
+        <!-- Версии зависимостей (особенно повторяющиеся) лучше вынести в properties,
+            чтобы избежать рассинхронизации при обновлении.-->
+
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -119,6 +126,8 @@
                 <version>3.14.1</version>
                 <configuration>
                     <release>21</release>
+                    <!-- Можно добавить <parameters>true</parameters>, чтобы компилятор сохранял имена аргументов методов:
+                         тогда в контроллерах не придётся дублировать их в @PathVariable("uuid") и @RequestParam(name = "page"). -->
 
                     <annotationProcessorPaths>
                         <path>

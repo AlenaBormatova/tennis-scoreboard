@@ -12,6 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RegularGameTest {
 
+    // Подготовку состояния "ровно" (40:40) можно вынести во вспомогательный метод (например, reachDeuce()),
+        // так как эти две строки повторяются в шести тестах.
+
+    // Симметричные тесты для первого и второго игрока (получение AD, потеря AD, победа)
+        // названы не единообразно: для второго игрока это указано в имени (SecondPlayer), а для первого — нет.
+        // Можно либо поправить названия, либо объединить парные сценарии в @ParameterizedTest.
+
     private TennisPlayer firstPlayer;
     private TennisPlayer secondPlayer;
     private RegularGame game;
@@ -83,6 +90,9 @@ public class RegularGameTest {
         assertTrue(game.determineWinner().isEmpty());
     }
 
+    // В этом тесте блоки Act и Assert повторяются несколько раз подряд.
+        // Лучше придерживаться структуры одного сценария на тест: подготовить серию розыгрышей в Arrange,
+        // выполнить решающее действие в Act и проверить итоговую победу в Assert.
     @Test
     void shouldWinGameAfterMultipleDeuces() {
         awardPoints(firstPlayer, 3);

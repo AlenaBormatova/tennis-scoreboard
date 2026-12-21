@@ -10,6 +10,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TieBreakTest {
 
+    // Можно добавить тест на начальное состояние нового тай-брейка (счёт "0" у обоих игроков,
+        // isGameOver() == false, determineWinner().isEmpty(), isTieBreak() == true)
+        // и на затяжной счёт (например, 11:13), чтобы убедиться, что правило разницы в 2 очка работает и дальше границы 8:6.
+
+    // Подготовку ничейного счёта 6:6 можно вынести во вспомогательный метод, по аналогии с awardPoints().
+
     private TennisPlayer firstPlayer;
     private TennisPlayer secondPlayer;
     private TieBreak game;

@@ -35,6 +35,9 @@ public class MatchController {
         String firstPlayerName = request.firstPlayerName();
         String secondPlayerName = request.secondPlayerName();
 
+        // Для других эндпоинтов DTO создаётся в сервисе, а для этого в контроллере.
+            // Для единообразия лучше и CreateMatchResponse возвращать из сервиса
+            // или наоборот собирать все DTO в контроллере.
         UUID uuid = ongoingMatchesService.createMatch(firstPlayerName, secondPlayerName);
 
         return new CreateMatchResponse(uuid);
@@ -50,6 +53,8 @@ public class MatchController {
         return ongoingMatchesService.awardPoint(uuid, request.name());
     }
 
+    // Можно добавить валидацию параметра page (например, @PositiveOrZero или @Min(0)),
+        // чтобы при передаче отрицательного номера страницы клиент сразу получал 400 Bad Request.
     @GetMapping
     public FinishedMatchesResponse getFinishedMatches(@RequestParam(defaultValue = "0", name = "page") int page,
                                                       @RequestParam(required = false, name = "player_name") String playerName) {
