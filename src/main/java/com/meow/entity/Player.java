@@ -16,6 +16,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Player {
 
+    // 255 является значением по умолчанию в Postgresql. Можно задать более строгое ограничение.
     private static final int MAX_NAME_LENGTH = 255;
 
     @Id

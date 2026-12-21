@@ -18,11 +18,17 @@ public class HibernateConfig {
 
     private final Environment environment;
 
+    // Лучше использовать LocalSessionFactoryBean — это более стандартный способ для приложений на Spring.
+        // LocalSessionFactoryBean позволяет сканировать пакеты с сущностями (setPackagesToScan)
+        // без ручного перечисления в hibernate.cfg.xml
+        // и нативно принимает DataSource (например, HikariCP) вместо встроенного пула Hibernate.
     @Bean
     @DependsOn("flyway")
     public SessionFactory sessionFactory() {
         return new org.hibernate.cfg.Configuration()
                 .configure()
+
+                // Можно вынести все строки в константы или использовать готовые из AvailableSettings.
                 .setProperty("hibernate.connection.url", environment.getRequiredProperty("db.url"))
                 .setProperty("hibernate.connection.username", environment.getRequiredProperty("db.username"))
                 .setProperty("hibernate.connection.password", environment.getRequiredProperty("db.password"))

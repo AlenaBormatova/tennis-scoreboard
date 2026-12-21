@@ -8,7 +8,10 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 @EnableWebMvc
-@ComponentScan("com.meow")
+@ComponentScan("com.meow") // Веб-конфигурация отвечает только за слой представления (контроллеры, обработчики исключений),
+        // поэтому сканировать стоит только эти пакеты, а не весь проект целиком.
+        // Общее сканирование (сервисы, репозитории, конфиги БД) лучше вынести в корневую конфигурацию,
+        // чтобы чётко разделять слои приложения.
 public class WebConfig implements WebMvcConfigurer {
 
     @Override

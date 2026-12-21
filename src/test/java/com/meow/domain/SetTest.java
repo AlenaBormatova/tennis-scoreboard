@@ -10,6 +10,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SetTest {
 
+    // Для наглядности можно вынести количество очков для победы в тай-брейке в константу
+        // (например, POINTS_TO_WIN_TIE_BREAK = 7), по аналогии с POINTS_TO_WIN_GAME = 4.
+
+    // Можно добавить тесты на передачу неизвестного игрока в awardPoint() и getScore(),
+        // чтобы полностью покрыть валидацию участников в публичном контракте класса Set.
+
     private static final int POINTS_TO_WIN_GAME = 4;
 
     private TennisPlayer firstPlayer;

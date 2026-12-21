@@ -21,6 +21,14 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
+    // TODO: Набор обрабатываемых исключений неполный.
+        // Стоит добавить общий обработчик для других непредвиденных ошибок (Exception),
+        // чтобы клиент никогда не получал stack trace.
+
+    // Методы для PlayerNotInMatchException, IllegalArgumentException и SamePlayerNamesException
+        // возвращают одинаковый статус (400 Bad Request) и одинаково формируют ответ —
+        // их можно объединить в один @ExceptionHandler с массивом классов исключений.
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ErrorResponse> handleResponseStatusException(ResponseStatusException exception) {
         ErrorResponse response = new ErrorResponse(exception.getReason());
@@ -34,6 +42,9 @@ public class ApiExceptionHandler {
         List<FieldError> fieldErrors = exception.getBindingResult().getFieldErrors();
 
         String message = fieldErrors.stream()
+
+                // getDefaultMessage возвращает только текст сообщения без имени поля —
+                    // вместо этого можно возвращать что-то вроде field + ": " + message.
                 .map(FieldError::getDefaultMessage)
                 .collect(Collectors.joining("; "));
 

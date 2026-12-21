@@ -12,6 +12,7 @@ public class TieBreak implements Game {
     private int firstPlayerPoints;
     private int secondPlayerPoints;
 
+    // Можно использовать @RequiredArgsConstructor над классом вместо самописного конструктора.
     public TieBreak(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
@@ -19,8 +20,13 @@ public class TieBreak implements Game {
 
     @Override
     public void awardPoint(TennisPlayer player) {
+
+        // Эту проверку можно вынести во вспомогательный метод (например, checkIsFinished()),
+            // тогда код метода будет читаться ещё лучше.
         if (isGameOver()) {
-            throw new IllegalStateException("Game over");
+
+            // В приложении есть специальное исключение MatchAlreadyOverException — можно использовать его вместо IllegalStateException.
+            throw new IllegalStateException("Game over"); // TieBreak over
         }
 
         if (player.equals(firstPlayer)) {
@@ -28,6 +34,11 @@ public class TieBreak implements Game {
         } else if (player.equals(secondPlayer)) {
             secondPlayerPoints++;
         } else {
+
+            // Проверку на участие игрока в матче можно сделать более явной, вынести во вспомогательный метод
+                // и выполнять в самом начале этого метода, а не в остаточном else.
+                // Это так же позволит переиспользовать его в методе getPoints().
+            // В приложении есть специальное исключение PlayerNotInMatchException — можно использовать его вместо IllegalArgumentException.
             throw new IllegalArgumentException("Player is not a participant");
         }
     }
@@ -47,8 +58,16 @@ public class TieBreak implements Game {
 
     @Override
     public boolean isGameOver() {
+
+        // Возможно, ещё лучше читалось бы так:
+        /*
+        int scoreDifference = Math.abs(secondPlayerPoints - firstPlayerPoints);
+        return (firstPlayerPoints >= MIN_POINTS_TO_WIN || secondPlayerPoints >= MIN_POINTS_TO_WIN)
+               && scoreDifference >= MIN_POINTS_LEAD;
+         */
+
         return (firstPlayerPoints >= MIN_POINTS_TO_WIN && (firstPlayerPoints - secondPlayerPoints >= MIN_POINTS_LEAD))
-                || (secondPlayerPoints >= MIN_POINTS_TO_WIN && (secondPlayerPoints - firstPlayerPoints >= MIN_POINTS_LEAD));
+               || (secondPlayerPoints >= MIN_POINTS_TO_WIN && (secondPlayerPoints - firstPlayerPoints >= MIN_POINTS_LEAD));
     }
 
     @Override
@@ -70,6 +89,7 @@ public class TieBreak implements Game {
             return secondPlayerPoints;
         }
 
+        // В приложении есть специальное исключение PlayerNotInMatchException — можно использовать его вместо IllegalArgumentException.
         throw new IllegalArgumentException("Player is not a participant");
     }
 }

@@ -18,6 +18,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FinishedMatchesService {
 
+    // Размер страницы по умолчанию более уместно хранить в контроллере,
+        // так как в идеале он должен приходить с фронтенда.
+        // А сервис должен принимать это значение в качестве аргумента в методы.
     private static final int PAGE_SIZE = 10;
 
     private final MatchDao matchDao;
@@ -30,15 +33,21 @@ public class FinishedMatchesService {
             throw new IllegalStateException("Cannot save an unfinished match");
         }
 
+        // Получения ссылки для каждого из игроков дублируется — стоит вынести эту логику во вспомогательный метод.
         int firstPlayerId = match.getFirstPlayer().id();
         Player firstPlayer = playerDao.getReferenceById(firstPlayerId);
 
         int secondPlayerId = match.getSecondPlayer().id();
         Player secondPlayer = playerDao.getReferenceById(secondPlayerId);
 
+        // Логику получения победителя тоже стоит вынести во вспомогательный метод
+            // (и вместо пустого orElseThrow() лучше бросать IllegalStateException с понятным сообщением).
         int winnerId = match.determineWinner().orElseThrow().id();
         Player winner = winnerId == firstPlayerId ? firstPlayer : secondPlayer;
 
+        // В одном классе используются два класса с именем Match (доменная модель и JPA-сущность),
+            // из-за чего приходится писать полное имя пакета com.meow.entity.Match.
+            // Лучше переименовать одну из моделей (например, доменную в TennisMatch), чтобы избежать путаницы.
         com.meow.entity.Match finishedMatch = new com.meow.entity.Match(firstPlayer, secondPlayer, winner);
         matchDao.save(finishedMatch);
     }
@@ -64,6 +73,7 @@ public class FinishedMatchesService {
 
         int totalPages = (int) Math.ceil((double) totalMatches / PAGE_SIZE);
 
+        // Преобразование List<Match> matches —> List<FinishedMatchResponse> тоже можно вынести в маппер.
         List<FinishedMatchResponse> matchResponses = new ArrayList<>();
 
         for (com.meow.entity.Match match : matches) {

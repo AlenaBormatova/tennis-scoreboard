@@ -7,6 +7,20 @@ import java.util.Optional;
 
 public class Match {
 
+    // В проекте есть другой класс с названием Match (JPA Entity).
+        // Чтобы избежать путаницы и указания полного имени класса (со всеми пакетами) в коде,
+        // лучше назвать этот класс TennisMatch.
+
+    // Даже полям, для которых дефолтные значения инициализации Java подходят по смыслу (как 0 для типа int),
+        // лучше использовать явное присваивание. Это делает намерение разработчика явным
+        // и исключает возможность толковать дефолтную инициализацию как просто забытое поле.
+
+    // Сейчас в классе есть поля со счётом для каждой стороны и отдельное поле для сета.
+        // Вместо этого можно иметь коллекцию сетов и наполнять её по ходу игры.
+        // Это больше соответствовало бы реальному теннисному матчу.
+        // А также позволило бы не хранить счёт в отдельных переменных, а вычислять его на лету
+        // и соответствовало бы принципу Единого источника истины (см. файл "ssot-principle.md" в этом же пакете).
+
     private static final int MIN_SETS_TO_WIN = 2;
 
     @Getter
@@ -24,12 +38,22 @@ public class Match {
     }
 
     public void awardPoint(TennisPlayer player) {
+
+        // Эту проверку можно вынести во вспомогательный метод (например, checkIsFinished()),
+            // тогда код метода будет читаться ещё лучше.
         if (isMatchOver()) {
             throw new MatchAlreadyOverException("Match over");
         }
 
         currentSet.awardPoint(player);
 
+        // Лучше инвертировать условие и уменьшить вложенность следующей логики:
+        /*
+        if (!currentSet.isSetOver()) {
+            return;
+        }
+        // Остальная логика ...
+         */
         if (currentSet.isSetOver()) {
 
             TennisPlayer winner = currentSet.determineWinner()
@@ -60,6 +84,7 @@ public class Match {
 
     }
 
+    // Можно назвать isFinished.
     public boolean isMatchOver() {
         return firstPlayerSets >= MIN_SETS_TO_WIN || secondPlayerSets >= MIN_SETS_TO_WIN;
     }
@@ -73,6 +98,7 @@ public class Match {
             return secondPlayerSets;
         }
 
+        // В приложении есть специальное исключение PlayerNotInMatchException — можно использовать его вместо IllegalArgumentException.
         throw new IllegalArgumentException("Player is not a participant");
     }
 

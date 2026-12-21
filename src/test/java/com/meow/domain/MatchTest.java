@@ -103,6 +103,8 @@ public class MatchTest {
     void shouldThrowExceptionWhenAwardingPointAfterMatchOver() {
         awardSets(firstPlayer, 2);
 
+        // В Match.awardPoint() выбрасывается более конкретное исключение MatchAlreadyOverException,
+            // поэтому в тесте лучше проверять именно его, а не базовый класс.
         assertThrows(IllegalStateException.class, () -> match.awardPoint(firstPlayer));
     }
 

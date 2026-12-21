@@ -13,6 +13,14 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class PlayerDaoImpl implements PlayerDao {
 
+    // Лучше выносить тексты HQL запросов в `private static final` константы.
+        // Это улучшает читаемость, позволяет переиспользовать запросы и уберегает от опечаток.
+
+    // Название именованного параметра тоже можно вынести в константу с понятным названием.
+
+    // Можно использовать Spring Data JPA (spring-data-jpa).
+        // Это позволит значительно сократить код и использовать удобные интерфейсы Page и Pageable.
+
     private final SessionFactory sessionFactory;
 
     @Override
