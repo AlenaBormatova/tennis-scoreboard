@@ -38,5 +38,9 @@ public class Player {
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("Player name cannot be longer than " + MAX_NAME_LENGTH + " characters");
         }
+
+        if (name.codePoints().noneMatch(Character::isLetter)) {
+            throw new IllegalArgumentException("Player name must contain at least one letter");
+        }
     }
 }
