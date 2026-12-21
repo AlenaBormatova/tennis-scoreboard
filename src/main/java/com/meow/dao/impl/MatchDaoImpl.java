@@ -32,7 +32,7 @@ public class MatchDaoImpl implements MatchDao {
                                 JOIN FETCH m.firstPlayer
                                 JOIN FETCH m.secondPlayer
                                 JOIN FETCH m.winner
-                                ORDER BY m.id""",
+                                ORDER BY m.id DESC""",
                         Match.class)
                 .setFirstResult(offset)
                 .setMaxResults(limit)
@@ -51,7 +51,7 @@ public class MatchDaoImpl implements MatchDao {
                                 JOIN FETCH m.winner
                                 WHERE LOWER(m.firstPlayer.name) LIKE LOWER(:name)
                                 OR LOWER(m.secondPlayer.name) LIKE LOWER(:name)
-                                ORDER BY m.id""",
+                                ORDER BY m.id DESC""",
                         Match.class)
                 .setParameter("name", "%" + name + "%")
                 .setFirstResult(offset)
