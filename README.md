@@ -1,3 +1,5 @@
+### [Ревью на реализацию проекта находится здесь](https://github.com/vasiliy-spb/review_tennis-scoreboard_for_alena_bormatova-AlenaBormatova/blob/code-review/code-review/REVIEW_README.md)
+
 # Табло теннисного матча — Tennis Scoreboard
 
 Веб-приложение для ведения счёта теннисных матчей с REST API на Java и Spring MVC.
