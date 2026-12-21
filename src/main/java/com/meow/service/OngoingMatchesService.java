@@ -105,7 +105,7 @@ public class OngoingMatchesService {
     }
 
     private void validateDifferentPlayers(String firstPlayerName, String secondPlayerName) {
-        if (firstPlayerName.equals(secondPlayerName)) {
+        if (firstPlayerName.equalsIgnoreCase(secondPlayerName)) {
             throw new SamePlayerNamesException("Player names must be different");
         }
     }

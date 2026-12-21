@@ -22,7 +22,7 @@ public class Player {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "name", nullable = false, unique = true, length = MAX_NAME_LENGTH)
+    @Column(name = "name", nullable = false, length = MAX_NAME_LENGTH)
     private String name;
 
     public Player(String name) {

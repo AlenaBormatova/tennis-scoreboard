@@ -21,7 +21,7 @@ public class PlayerDaoImpl implements PlayerDao {
 
         return session.createQuery("""
                                 FROM Player
-                                WHERE name = :name""",
+                                WHERE LOWER(name) = LOWER(:name)""",
                         Player.class)
                 .setParameter("name", name)
                 .uniqueResultOptional();
